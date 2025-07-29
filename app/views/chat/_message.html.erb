@@ -1,0 +1,9 @@
+<div id="message_<%= message.id %>" class="p-2 bg-indigo-50 border border-indigo-300 rounded shadow-sm">
+  <strong class="text-indigo-700"><%= message.user.username %>:</strong>
+  <p class="mt-1"><%= message.content %></p>
+  <% if message.file.attached? %>
+    <div class="mt-2 text-sm text-blue-600">
+      📎 <%= link_to message.file.filename.to_s, rails_blob_path(message.file, disposition: "attachment"), class: "underline" %>
+    </div>
+  <% end %>
+</div>

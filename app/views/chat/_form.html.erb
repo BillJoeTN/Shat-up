@@ -1,0 +1,13 @@
+<%= form_with model: message, url: messages_path, data: { turbo_stream: true }, html: { multipart: true }, class: "bg-white p-4 rounded shadow space-y-3" do |f| %>
+  <div>
+    <%= f.text_field :content, placeholder: "Type a message...", class: "w-full border-gray-300 rounded shadow-sm" %>
+  </div>
+
+  <div>
+    <%= f.file_field :file, class: "w-full" %>
+  </div>
+
+  <div>
+    <%= f.submit "Send", class: "bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600" %>
+  </div>
+<% end %>
